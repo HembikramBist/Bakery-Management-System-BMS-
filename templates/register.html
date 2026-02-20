@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://kit.fontawesome.com/64d58efce2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href={{url_for('static', filename='css/style.css')}} />
+    <title>Sign in & Sign up Form</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="forms-container">
+            <div class="signin-signup">
+                <div class="sign-in-form">
+                    
+                    <form action="/register" method="POST" onsubmit="return validate()">
+                        <h2 class="title">Sign up</h2>
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Username" name="fullname" required/>
+                    </div>
+                    <div class="input-field">
+                        <i class="fas fa-phone"></i>
+                        <input type="phone" placeholder="Phone" name="phone" required/>
+                    </div>
+                    <div class="input-field">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email" name="email" required>
+                        
+                    </div>
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password"name="password" id="password" required></p>
+                    </div>
+                    
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Confirm Password" name="cpassword" id="cpassword">
+                        
+                    </div>
+                    
+                    
+                    <p><input type="submit" value="Register" id="btnn"></p>
+                    
+                </form>
+                    
+                    
+                    
+                </form>
+                    
+                </div>
+                <form action="#" class="sign-up-form">
+                    
+                
+            </div>
+        </div>
+
+        <div class="panels-container">
+            <div class="panel left-panel">
+                <div class="content">
+                    <h3>The Bakery</h3>
+                    <p>
+                        Home of the perfect croissant <br>
+                        &<br>
+                        the home of world’s best pastries
+                    </p>
+                    <button class="btn transparent" id="sign-in-btn">
+                         <a href="/loginForm">Sign in as user</a>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

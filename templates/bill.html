@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products page</title>
+    <link rel="stylesheet" href={{url_for('static', filename='css/remove.css')}} />
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <section class="sidebar">
+        <div class="nav-header">
+            <p class="logo">The Bakery</p>
+            <i class="bx bx-menu btn-menu"></i>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="/dashboard">
+                    <i class="bx bx-home-alt-2"></i>
+                    <span class="title">Dashboard</span>
+                </a>
+                <span class="tooltip">Dashboard</span>
+            </li>
+            <li>
+                <a href="/">
+                    <i class="bx bxl-product-hunt"></i>
+                    <span class="title">Products</span>
+                </a>
+                <span class="tooltip">Products</span>
+            </li>
+            <li>
+                <a href="/inventory">
+                    <i class="bx bx-wallet"></i>
+                    <span class="title">Inventory</span>
+                </a>
+                <span class="tooltip">Inventory</span>
+            </li>
+            <li>
+                <a class="link" href="/bill">
+                    <i class="bx bxs-devices"></i>
+                    <span class="title">Bills</span>
+                </a>
+                <span class="tooltip">Bills {{noOfItems}}</span>
+            </li>
+            
+            
+            <li>
+                
+                <a href="/logout">
+                    <i class="bx bx-log-out"></i>
+                    <span class="title">Log out</span>
+                </a>
+                
+                <span class="tooltip">Log out</span>
+            </li>
+        </ul>
+        <div class="theme-wrapper">
+            <i class="bx bxs-moon theme-icon"></i>
+            <p>Dark Theme</p>
+            <div class="theme-btn">
+                <span class="theme-ball"></span>
+            </div>
+        </div>
+    </section>
+    <section class="home">
+        <div id="cartItems">
+            <form method="post" action="/generateInvoice">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Serial No.</th>
+                            <th>Name</th>
+                            <th>Rate</th>
+                            <th>Quantity</th>
+                            <th>Sub-Total</th>
+                            <th>Action Button</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in products %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{row[1]}}</td>
+                            <td class="price">Rs{{row[2]}}</td>
+                            <td>
+                                <input type="number" name="quantity-{{row[0]}}" value="1" min="1" max="{{ row[5] }}" data-product-id="{{row[0]}}" data-price="{{row[2]}}" class="quantity-input">
+
+                                <input type="hidden" name="product_id" value="{{row[0]}}">
+                                <input type="hidden" name="product_name" value="{{row[1]}}">
+                                <input type="hidden" name="product_price" value="{{row[2]}}">
+                            </td>
+                            <td class="total-price" name="total">Rs. {{ row[2] }}</td>
+                            <td><a href="/removeFromCart?productId={{row[0]}}">Remove</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="subtotal">Grand Total:</td>
+                            <td id="subtotal-price" class="subtotal-price" name="grandtotal">Rs.{{ totalPrice }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <button type="submit" class="action-button" target="_blank">Generate Invoice</button>
+
+                
+                
+               
+                
+            </form>
+            {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul class="flash-messages">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+            
+            
+              
+
+              
+        </div>
+        
+        
+        
+    
+
+
+        
+          
+
+            
+
+    </section>
+
+    <script>
+        
+        function updateSubtotal() {
+            let subtotal = 0;
+            let rows = document.querySelectorAll('tbody tr');
+            rows.forEach(function(row) {
+                let price = parseFloat(row.querySelector('.price').textContent.replace('Rs', ''));
+                let quantity = parseInt(row.querySelector('.quantity-input').value);
+                let total = price * quantity;
+                row.querySelector('.total-price').textContent = 'Rs.' + total.toFixed(2);
+                subtotal += total;
+            });
+            document.getElementById('subtotal-price').textContent = 'Rs.' + subtotal.toFixed(2);
+        }
+    
+        let quantityInputs = document.querySelectorAll('.quantity-input');
+        quantityInputs.forEach(function(quantityInput) {
+            quantityInput.addEventListener('input', function() {
+                updateSubtotal();
+            });
+        });
+    
+        updateSubtotal();
+        const btn_menu = document.querySelector(".btn-menu");
+        const side_bar = document.querySelector(".sidebar");
+
+        btn_menu.addEventListener("click", function () {
+            side_bar.classList.toggle("expand");
+            changebtn();
+        });
+
+        function changebtn() {
+            if (side_bar.classList.contains("expand")) {
+                btn_menu.classList.replace("bx-menu", "bx-menu-alt-right");
+            } else {
+                btn_menu.classList.replace("bx-menu-alt-right", "bx-menu");
+            }
+        }
+
+        const btn_theme = document.querySelector(".theme-btn");
+        const theme_ball = document.querySelector(".theme-ball");
+
+        const localData = localStorage.getItem("theme");
+
+        if (localData == null) {
+            localStorage.setItem("theme", "light");
+        }
+
+        if (localData == "dark") {
+            document.body.classList.add("dark-mode");
+            theme_ball.classList.add("dark");
+        } else if (localData == "light") {
+            document.body.classList.remove("dark-mode");
+            theme_ball.classList.remove("dark");
+        }
+
+        btn_theme.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            theme_ball.classList.toggle("dark");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+        });
+        
+    </script>
+</body>
+
+</html>
